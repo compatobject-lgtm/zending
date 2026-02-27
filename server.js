@@ -14,14 +14,17 @@ const Zennda = require('./controller/zender');
 
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
+// app.use(cors({
+//     "origin": [ 
+//         "https://file-sharre.netlify.app/",
+//     ],
+//     "methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
+//     "preflightContinue": true,
+//     "optionsSuccessStatus": 204
+//   }));
 app.use(cors({
-    "origin": [ 
-        "https://file-sharre.netlify.app/",
-    ],
-    "methods": "GET,HEAD,PUT,PATCH,POST,DELETE",
-    "preflightContinue": true,
-    "optionsSuccessStatus": 204
-  }));
+  origin: '*'
+}));
 app.use(morgan('combined'));
 app.use(helmet());
 
